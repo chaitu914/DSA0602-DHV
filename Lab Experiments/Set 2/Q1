@@ -1,0 +1,47 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Input
+data = {
+    'Station': ['Anand Vihar', 'RK Puram', 'Bandra',
+                'Colaba', 'Ballygunge', 'Jadavpur'],
+    'PM2_5': [245, 42, 98, 28, 160, 35],
+    'PM10': [410, 95, 180, 60, 260, 80],
+    'NO2': [68, 30, 45, 22, 55, 25]
+}
+
+df = pd.DataFrame(data)
+
+# Convert wide data into long format
+melted = pd.melt(
+    df,
+    id_vars='Station',
+    var_name='Pollutant',
+    value_name='Level'
+)
+
+print(melted)
+
+# Grouped bar chart
+plt.figure(figsize=(11, 6))
+ax = sns.barplot(
+    data=melted,
+    x='Station',
+    y='Level',
+    hue='Pollutant'
+)
+
+ax.axhline(60, color='red', linestyle='--',
+           label='Reference = 60')
+
+plt.xticks(rotation=30)
+plt.title("Air Pollutant Levels by Station")
+plt.ylabel("Pollutant Level")
+plt.tight_layout()
+plt.show()
+
+# Identify stations exceeding 60
+print("\nStations exceeding 60:")
+print(melted[melted['Level'] > 60])
