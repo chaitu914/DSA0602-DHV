@@ -1,0 +1,37 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Input
+data = {
+    'Start_Hour': [8, 14, 19, 22, 18, 7],
+    'Energy_kWh': [32.5, 18.2, 40.1, 15.6, 36.8, 28.4]
+}
+
+df = pd.DataFrame(data)
+
+# Convert hours into angles
+angles = 2 * np.pi * df['Start_Hour'] / 24
+width = 0.4
+
+# Create two charts
+fig, ax = plt.subplots(
+    1, 2, figsize=(12, 5),
+    subplot_kw={'projection': 'polar'}
+)
+
+# Radial bar chart
+ax[0].bar(angles, df['Energy_kWh'], width=width)
+ax[0].set_title("Radial Bar Chart")
+
+# Cartesian bar chart
+ax[1].remove()
+ax2 = fig.add_subplot(1, 2, 2)
+ax2.bar(df['Start_Hour'], df['Energy_kWh'])
+ax2.set_xlabel("Start Hour")
+ax2.set_ylabel("Energy (kWh)")
+ax2.set_title("Cartesian Bar Chart")
+
+plt.tight_layout()
+plt.show()
