@@ -1,0 +1,43 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Input
+data = {
+    'City': [
+        'Chennai', 'Bengaluru', 'Chennai',
+        'Hyderabad', 'Bengaluru', 'Hyderabad'
+    ],
+    'Energy_kWh': [32.5, 18.2, 40.1, 15.6, 36.8, 28.4],
+    'Cost_Rs': [520, 260, 640, 230, 590, 455]
+}
+
+df = pd.DataFrame(data)
+
+# Calculate cost per kWh
+df['Cost_per_kWh'] = df['Cost_Rs'] / df['Energy_kWh']
+
+print("Cost per kWh:")
+print(df[['City', 'Cost_per_kWh']].round(2))
+
+# Average cost by city
+avg_cost = df.groupby('City')['Cost_per_kWh'].mean()
+avg_cost = avg_cost.sort_values(ascending=False)
+
+print("\nAverage Cost by City:")
+print(avg_cost.round(2))
+
+# Cleveland dot plot
+plt.hlines(
+    y=avg_cost.index,
+    xmin=0,
+    xmax=avg_cost.values
+)
+
+plt.plot(avg_cost.values, avg_cost.index, 'o')
+
+plt.xlabel("Average Cost per kWh")
+plt.ylabel("City")
+plt.title("Average Charging Cost by City")
+plt.grid()
+plt.show()
