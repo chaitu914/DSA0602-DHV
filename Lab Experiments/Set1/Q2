@@ -1,0 +1,40 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Input
+data = {
+    'Charger_Type': [
+        'Fast', 'Slow', 'Fast',
+        'Slow', 'Fast', 'Fast'
+    ],
+    'Duration_min': [45, 120, 55, 150, 50, 40]
+}
+
+df = pd.DataFrame(data)
+
+# Violin plot
+sns.violinplot(
+    x='Charger_Type',
+    y='Duration_min',
+    data=df,
+    inner='quartile'
+)
+
+# Individual data points
+sns.stripplot(
+    x='Charger_Type',
+    y='Duration_min',
+    data=df,
+    color='black',
+    jitter=True
+)
+
+plt.title("Charging Duration by Charger Type")
+plt.xlabel("Charger Type")
+plt.ylabel("Duration (Minutes)")
+plt.show()
+
+# Median
+print(df.groupby('Charger_Type')['Duration_min'].median())
