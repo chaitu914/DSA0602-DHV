@@ -1,0 +1,43 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Input
+data = {
+    'Order_ID': ['O01', 'O02', 'O03', 'O04', 'O05', 'O06'],
+    'Prep_Time_min': [12, 18, 20, 15, 10, 22],
+    'Delivery_Time_min': [28, 45, 38, 52, 22, 47]
+}
+
+df = pd.DataFrame(data)
+
+# Calculate travel time
+df['Travel_Time_min'] = (
+    df['Delivery_Time_min'] - df['Prep_Time_min']
+)
+
+print("Preparation and Travel Time:")
+print(df[['Order_ID', 'Prep_Time_min', 'Travel_Time_min']])
+
+# Prepare chart data
+chart_data = df.set_index('Order_ID')[
+    ['Prep_Time_min', 'Travel_Time_min']
+]
+
+# Stacked bar chart
+chart_data.plot(
+    kind='bar',
+    stacked=True,
+    figsize=(9, 5)
+)
+
+plt.title("Preparation Time vs Travel Time")
+plt.xlabel("Order ID")
+plt.ylabel("Time (Minutes)")
+plt.legend(title="Time Type")
+plt.xticks(rotation=0)
+plt.show()
+
+# Find order with maximum travel time
+print("\nOrder with Maximum Travel Time:")
+print(df.loc[df['Travel_Time_min'].idxmax()])
