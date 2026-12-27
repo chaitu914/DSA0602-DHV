@@ -1,0 +1,35 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Input
+data = {
+    'Irrigation': ['Yes', 'Yes', 'No', 'No', 'Yes', 'Yes'],
+    'Yield_t_ha': [4.8, 4.1, 1.9, 2.3, 4.5, 4.4]
+}
+
+df = pd.DataFrame(data)
+
+# Boxplot
+plt.figure(figsize=(8, 5))
+
+sns.boxplot(
+    data=df,
+    x='Irrigation',
+    y='Yield_t_ha',
+    showmeans=True
+)
+
+plt.title("Crop Yield by Irrigation")
+plt.xlabel("Irrigation")
+plt.ylabel("Yield (tonnes/ha)")
+plt.show()
+
+# Calculate mean
+print("Average Yield:")
+print(df.groupby('Irrigation')['Yield_t_ha'].mean())
+
+# Calculate median
+print("\nMedian Yield:")
+print(df.groupby('Irrigation')['Yield_t_ha'].median())
