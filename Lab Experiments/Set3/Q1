@@ -1,0 +1,57 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Input
+data = {
+    'Month': ['Nov', 'Jul', 'Dec', 'Aug', 'Jan', 'Jun'],
+    'AQI_Category': [
+        'Severe', 'Satisfactory', 'Poor',
+        'Good', 'Very Poor', 'Satisfactory'
+    ]
+}
+
+df = pd.DataFrame(data)
+
+# Define category order
+order = [
+    'Good',
+    'Satisfactory',
+    'Poor',
+    'Very Poor',
+    'Severe'
+]
+
+df['AQI_Category'] = pd.Categorical(
+    df['AQI_Category'],
+    categories=order,
+    ordered=True
+)
+
+# Count categories
+counts = df['AQI_Category'].value_counts().reindex(order)
+
+print("AQI Category Counts:")
+print(counts)
+
+# Bar chart
+plt.figure(figsize=(8, 5))
+
+sns.barplot(
+    x=counts.index,
+    y=counts.values,
+    hue=counts.index,
+    palette='Reds',
+    legend=False
+)
+
+plt.title("Number of AQI Readings by Category")
+plt.xlabel("AQI Category")
+plt.ylabel("Number of Readings")
+plt.xticks(rotation=20)
+plt.show()
+
+# Month and category
+print("\nMonth-wise AQI:")
+print(df)
